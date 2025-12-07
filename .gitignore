@@ -1,0 +1,27 @@
+# k6 output files
+*.json
+*.csv
+*.log
+
+# Environment files
+.env
+.env.local
+
+# Test results
+results/
+reports/*.html
+reports/*.json
+!reports/.gitkeep
+
+# Node modules (if using npm scripts)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
