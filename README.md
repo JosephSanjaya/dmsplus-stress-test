@@ -264,3 +264,55 @@ k6 run --out csv=results.csv main.js
 ```bash
 k6 cloud main.js
 ```
+
+## Troubleshooting
+
+### Authentication Errors
+
+If you see authentication failures (0% success rate), run the diagnostic tool:
+
+```bash
+# Using npm
+npm run diagnose
+
+# Or directly with k6
+k6 run test-connection.js
+
+# With custom configuration
+k6 run -e BASE_URL=https://server.dmsplus.info -e TEST_EMAIL=your@email.com -e TEST_PASSWORD=yourpass test-connection.js
+```
+
+The diagnostic tool will show:
+- Backend connectivity status
+- Exact HTTP responses
+- Detailed error messages
+- Authentication flow details
+
+### Enhanced Error Logging
+
+The stress test now includes detailed error logging for authentication failures:
+
+```
+[AUTH] Attempting login to: http://localhost:3007/api/login
+[AUTH] Using credentials - Email: test@example.com
+[AUTH] Response status: 401
+[AUTH] Response body: {"success":false,"message":"Invalid credentials"}
+[AUTH ERROR] Login failed with status 401
+```
+
+### Common Issues
+
+1. **Backend not running**: Start with `make run-staging` from main project directory
+2. **Wrong credentials**: Create `.env` file with correct TEST_EMAIL and TEST_PASSWORD
+3. **Wrong BASE_URL**: Verify BASE_URL points to running backend
+4. **Test user doesn't exist**: Create test user in database
+
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed troubleshooting guide.
+
+## Documentation
+
+- [QUICKSTART.md](QUICKSTART.md) - Step-by-step getting started guide
+- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) - Detailed troubleshooting guide
+- [ARCHITECTURE.md](ARCHITECTURE.md) - System architecture and design
+- [REPORTS.md](REPORTS.md) - Understanding test reports
+- [CHECKLIST.md](CHECKLIST.md) - Pre-flight checklist

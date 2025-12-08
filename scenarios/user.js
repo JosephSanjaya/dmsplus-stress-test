@@ -66,28 +66,12 @@ function testBadges(token) {
 }
 
 /**
- * Test profile view (GET)
+ * Test profile update (PUT with minimal body - caption field)
+ * Note: User profile endpoint only supports PUT method
  */
 function testProfile(token) {
-  const res = http.get(ENDPOINTS.userProfile, { 
-    headers: authHeaders(token),
-    tags: { name: 'ProfileView' },
-  });
-  
-  check(res, {
-    'profile view responded': (r) => r.status !== 0,
-  });
-  
-  sleep(0.3);
-}
-
-/**
- * Test profile update (write operation - use sparingly)
- */
-export function testUpdateProfile(token) {
   const payload = JSON.stringify({
-    name: 'Test User',
-    phone: '+628123456789',
+    caption: 'Stress test user'
   });
   
   const res = http.put(ENDPOINTS.userProfile, payload, { 
@@ -96,7 +80,27 @@ export function testUpdateProfile(token) {
   });
   
   check(res, {
-    'profile update responded': (r) => r.status !== 0,
+    'profile update status 200': (r) => r.status === 200,
+  });
+  
+  sleep(0.3);
+}
+
+/**
+ * Test profile update with more fields (write operation - use sparingly)
+ */
+export function testUpdateProfile(token) {
+  const payload = JSON.stringify({
+    caption: 'Stress test user - full update'
+  });
+  
+  const res = http.put(ENDPOINTS.userProfile, payload, { 
+    headers: authHeaders(token),
+    tags: { name: 'ProfileUpdate' },
+  });
+  
+  check(res, {
+    'profile update status 200': (r) => r.status === 200,
   });
   
   sleep(0.5);

@@ -35,13 +35,23 @@ function testLogin() {
     tags: { name: 'Login' },
   });
   
+  if (res.status !== 200) {
+    console.error(`[LOGIN ERROR] Status: ${res.status}, Body: ${res.body}`);
+  }
+  
   check(res, {
     'login status 200': (r) => r.status === 200,
     'login has token': (r) => {
       try {
         const body = JSON.parse(r.body);
-        return body.success && body.data && body.data.token;
+        // Token can be at root level or in data object
+        const hasToken = body.success && (body.token || (body.data && body.data.token));
+        if (!hasToken) {
+          console.error(`[LOGIN ERROR] No token in response: ${r.body}`);
+        }
+        return hasToken;
       } catch (e) {
+        console.error(`[LOGIN ERROR] Parse error: ${e.message}, Body: ${r.body}`);
         return false;
       }
     },

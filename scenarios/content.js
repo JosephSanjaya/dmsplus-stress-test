@@ -123,8 +123,9 @@ function testSearch(token) {
  * Test video details endpoint
  */
 function testVideoDetails(token) {
-  // Use a mock video ID (should be replaced with real IDs in production)
-  const videoId = Math.floor(Math.random() * 1000) + 1;
+  // Use valid video IDs from staging environment
+  const validVideoIds = [656, 724, 727, 633, 126, 643, 701, 680, 690, 757, 726, 712, 738, 667];
+  const videoId = validVideoIds[Math.floor(Math.random() * validVideoIds.length)];
   
   const res = http.get(ENDPOINTS.video(videoId), { 
     headers: authHeaders(token),
@@ -132,7 +133,7 @@ function testVideoDetails(token) {
   });
   
   check(res, {
-    'video details responded': (r) => r.status !== 0,
+    'video details status 200': (r) => r.status === 200,
   });
   
   sleep(0.3);

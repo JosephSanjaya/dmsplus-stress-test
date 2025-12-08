@@ -84,12 +84,16 @@ function testSettings() {
  * Test deeplink endpoints
  */
 function testDeeplinks() {
+  // Use valid video IDs from staging
+  const validVideoIds = [656, 724, 727, 633, 126, 643, 701, 680, 690, 757];
+  const videoId = validVideoIds[Math.floor(Math.random() * validVideoIds.length)];
+  
   const deeplinkTypes = [
-    { url: ENDPOINTS.deeplinkVideo(1), name: 'DeeplinkVideo' },
+    { url: ENDPOINTS.deeplinkVideo(videoId), name: 'DeeplinkVideo' },
     { url: ENDPOINTS.deeplinkShort(1), name: 'DeeplinkShort' },
     { url: ENDPOINTS.deeplinkPodcast(1), name: 'DeeplinkPodcast' },
     { url: ENDPOINTS.deeplinkNews(1), name: 'DeeplinkNews' },
-    { url: ENDPOINTS.deeplinkPlaylist(1), name: 'DeeplinkPlaylist' },
+    { url: ENDPOINTS.deeplinkPlaylist(40), name: 'DeeplinkPlaylist' },
   ];
   
   const deeplink = deeplinkTypes[Math.floor(Math.random() * deeplinkTypes.length)];

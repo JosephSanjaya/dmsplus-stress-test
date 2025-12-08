@@ -43,7 +43,7 @@ test-local:
 test-staging:
 	@echo "Running staging test (5,000 VUs)..."
 	k6 run \
-		-e BASE_URL=$${BASE_URL:-https://staging-api.dmsplus.com} \
+		-e BASE_URL=$${BASE_URL:-https://server.dmsplus.info} \
 		-e PEAK_VUS=5000 \
 		-e RAMP_DURATION=3m \
 		-e PEAK_DURATION=10m \
@@ -96,9 +96,9 @@ test-full-scale:
 test-staging-quick:
 	@echo "Running staging quick test (10 VUs)..."
 	k6 run \
-		-e BASE_URL=$${BASE_URL:-https://staging-api.dmsplus.com} \
-		-e TEST_EMAIL=$${TEST_EMAIL:-test@example.com} \
-		-e TEST_PASSWORD=$${TEST_PASSWORD:-testpassword123} \
+		-e BASE_URL=$${BASE_URL:-https://server.dmsplus.info} \
+		-e TEST_EMAIL=$${TEST_EMAIL:-last.outsider103@gmail.com} \
+		-e TEST_PASSWORD=$${TEST_PASSWORD:-Aa1234567} \
 		test-staging-quick.js
 
 # Default test (alias for test-local)

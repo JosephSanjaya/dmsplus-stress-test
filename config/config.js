@@ -1,12 +1,23 @@
 // Configuration from environment variables
-export const BASE_URL = __ENV.BASE_URL || 'http://localhost:3007';
+export const BASE_URL = __ENV.BASE_URL || 'https://server.dmsplus.info';
 
-// Test user credentials (should be configured for your test environment)
+// Test user credentials for staging environment
 export const TEST_USERS = {
-  email: __ENV.TEST_EMAIL || 'test@example.com',
-  password: __ENV.TEST_PASSWORD || 'testpassword123',
+  email: __ENV.TEST_EMAIL || 'last.outsider103@gmail.com',
+  password: __ENV.TEST_PASSWORD || 'Aa1234567',
   phone: __ENV.TEST_PHONE || '+628123456789',
 };
+
+// Valid video IDs from staging environment (user's purchased videos)
+export const VALID_VIDEO_IDS = [656, 724, 727, 633, 126, 643, 701, 680, 690, 757, 726, 712, 738, 667];
+
+// Streaming CDN configuration
+export const STREAM_BASE_URL = 'https://stream.dmsplus.id';
+
+// Sample M3U8 URLs for streaming tests
+export const M3U8_URLS = [
+  `${STREAM_BASE_URL}/dst-transcode-video/VIDEOS/December-2025/The+New+Beginning/EPS+1+-+Kebumen+-+FINAL+SIAP+TAYANG+OK/adaptive-streaming.m3u8`,
+];
 
 // API endpoints configuration
 export const ENDPOINTS = {
