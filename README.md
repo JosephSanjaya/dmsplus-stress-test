@@ -264,38 +264,3 @@ k6 run --out csv=results.csv main.js
 ```bash
 k6 cloud main.js
 ```
-
-## Best Practices
-
-1. **Start Small**: Begin with low VU counts and gradually increase
-2. **Monitor Backend**: Watch database, Redis, and server metrics during tests
-3. **Use Real Data**: Configure test users with realistic data
-4. **Distributed Testing**: Use k6 Cloud or Kubernetes for >10K VUs
-5. **Warm-up Period**: Allow systems to warm up before peak load
-6. **Graceful Shutdown**: Use ramp-down to avoid abrupt load drops
-
-## Troubleshooting
-
-### High Error Rates
-
-- Check backend logs for errors
-- Verify database connection pool settings
-- Ensure Redis is available
-- Check rate limiting configuration
-
-### Low Throughput
-
-- Increase backend server resources
-- Optimize database queries
-- Enable response body discarding: `discardResponseBodies: true`
-- Check network bandwidth
-
-### Authentication Failures
-
-- Verify test user credentials
-- Check JWT token expiration settings
-- Ensure user exists in test database
-
-## License
-
-Internal use only - DMS Plus Backend Team
